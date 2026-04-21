@@ -1,0 +1,97 @@
+/* ==========================================================================
+   MGSalud - Reset CSS
+   Normalización básica basada en Bootstrap 4
+   ========================================================================== */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--mg-font-primary);
+  font-size: var(--mg-font-size-base);
+  line-height: 1.6;
+  color: var(--mg-text-primary);
+  background-color: var(--mg-white);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+  padding: 0;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--mg-primary);
+  text-decoration: none;
+  transition: var(--mg-transition);
+}
+
+a:hover {
+  color: var(--mg-primary-dark);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+ul, ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+}
+
+input, textarea, select {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+/* Clases utilitarias */
+.trsn {
+  transition: var(--mg-transition);
+}
+
+.container {
+  width: 100%;
+  max-width: var(--mg-container-max);
+  margin: 0 auto;
+  padding: 0 var(--mg-spacing-md);
+}
+
+.text-center {
+  text-align: center;
+}
+
+.text-primary {
+  color: var(--mg-primary);
+}
+
+.bg-light {
+  background-color: var(--mg-bg-light);
+}
+
+.bg-dark {
+  background-color: var(--mg-bg-dark);
+}

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Reserva tu hora - mgsalud. Agenda tu atención médica en Temuco, Victoria o Curacautín.">
+  <title>Reserva tu hora | mgsalud</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@100;200;300;400;500;600;700;800&family=Roboto:wght@100;200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css">
+  
+  <!-- CSS -->
+  <link rel="stylesheet" href="/css/variables.css">
+  <link rel="stylesheet" href="/css/reset.css">
+  <link rel="stylesheet" href="/css/styles.css">
+  
+  <style>
+    /* Reserva Page Specific Styles */
+    .mg-reserva {
+      padding: var(--mg-spacing-2xl) 0;
+    }
+    
+    .mg-reserva__header {
+      text-align: center;
+      margin-bottom: var(--mg-spacing-2xl);
+    }
+    
+    .mg-reserva__title {
+      font-size: var(--mg-font-size-3xl);
+      font-weight: 700;
+      color: var(--mg-dark);
+      margin-bottom: var(--mg-spacing-sm);
+    }
+    
+    .mg-reserva__subtitle {
+      font-size: var(--mg-font-size-lg);
+      color: var(--mg-text-secondary);
+    }
+    
+    .mg-reserva__options {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--mg-spacing-xl);
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    
+    .mg-reserva__option {
+      background-color: var(--mg-white);
+      border-radius: var(--mg-border-radius-lg);
+      padding: var(--mg-spacing-xl);
+      text-align: center;
+      box-shadow: var(--mg-shadow-sm);
+      transition: var(--mg-transition);
+      text-decoration: none;
+      color: var(--mg-dark);
+    }
+    
+    .mg-reserva__option:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--mg-shadow);
+    }
+    
+    .mg-reserva__option-icon {
+      width: 80px;
+      height: 80px;
+      background-color: var(--mg-primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto var(--mg-spacing-md);
+      color: var(--mg-white);
+      font-size: var(--mg-font-size-2xl);
+    }
+    
+    .mg-reserva__option-title {
+      font-size: var(--mg-font-size-lg);
+      font-weight: 700;
+      margin-bottom: var(--mg-spacing-xs);
+    }
+    
+    .mg-reserva__option-desc {
+      font-size: var(--mg-font-size-sm);
+      color: var(--mg-text-secondary);
+    }
+    
+    .mg-reserva__info {
+      margin-top: var(--mg-spacing-2xl);
+      background-color: var(--mg-primary);
+      border-radius: var(--mg-border-radius-lg);
+      padding: var(--mg-spacing-xl);
+      color: var(--mg-white);
+      text-align: center;
+    }
+    
+    .mg-reserva__info-title {
+      font-size: var(--mg-font-size-xl);
+      font-weight: 700;
+      margin-bottom: var(--mg-spacing-md);
+    }
+    
+    .mg-reserva__info-text {
+      font-size: var(--mg-font-size-base);
+      opacity: 0.9;
+    }
+    
+    .mg-reserva__info-phone {
+      font-size: var(--mg-font-size-2xl);
+      font-weight: 700;
+      margin-top: var(--mg-spacing-md);
+    }
+    
+    .mg-reserva__info-phone a {
+      color: var(--mg-white);
+      text-decoration: none;
+    }
+    
+    @media (max-width: 768px) {
+      .mg-reserva__options {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Bar -->
+  <mg-topbar></mg-topbar>
+  
+  <!-- Header -->
+  <mg-header></mg-header>
+  
+  <!-- Reserva Content -->
+  <section class="mg-reserva">
+    <div class="container">
+      <div class="mg-reserva__header">
+        <h1 class="mg-reserva__title">Reserva tu hora</h1>
+        <p class="mg-reserva__subtitle">Elige cómo deseas agendar tu atención</p>
+      </div>
+      
+      <div class="mg-reserva__options">
+        <a href="https://api.whatsapp.com/send?phone=56961244406&text=Hola%20mgsalud,%20quisiera%20agendar%20una%20hora" target="_blank" class="mg-reserva__option">
+          <div class="mg-reserva__option-icon">
+            <i class="fab fa-whatsapp"></i>
+          </div>
+          <h3 class="mg-reserva__option-title">Por WhatsApp</h3>
+          <p class="mg-reserva__option-desc">Envíanos un mensaje y te ayudaremos a agendar</p>
+        </a>
+        
+        <a href="tel:+56961244406" class="mg-reserva__option">
+          <div class="mg-reserva__option-icon">
+            <i class="fas fa-phone-alt"></i>
+          </div>
+          <h3 class="mg-reserva__option-title">Por Llamada</h3>
+          <p class="mg-reserva__option-desc">Llámanos al número indicado para reservar</p>
+        </a>
+        
+        <a href="https://beneficiarios.fonasa.cl/Fonasa-beneficiarios#!/login" target="_blank" class="mg-reserva__option">
+          <div class="mg-reserva__option-icon">
+            <i class="fas fa-ticket-alt"></i>
+          </div>
+          <h3 class="mg-reserva__option-title">Comprar Bono FONASA</h3>
+          <p class="mg-reserva__option-desc">Gestiona tu bono directamente en FONASA</p>
+        </a>
+      </div>
+      
+      <div class="mg-reserva__info">
+        <h3 class="mg-reserva__info-title">¿Necesitas más información?</h3>
+        <p class="mg-reserva__info-text">Contáctanos directamente y te orientamos sobre tu atención</p>
+        <p class="mg-reserva__info-phone">
+          <a href="tel:+56961244406">
+            <i class="fas fa-phone-alt"></i> +569 6124 4406
+          </a>
+        </p>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Footer -->
+  <mg-footer></mg-footer>
+  
+  <!-- WhatsApp Button -->
+  <mg-whatsapp-btn></mg-whatsapp-btn>
+  
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+  <script src="/components/mg-topbar.js"></script>
+  <script src="/components/mg-header.js"></script>
+  <script src="/components/mg-footer.js"></script>
+  <script src="/components/mg-whatsapp-btn.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

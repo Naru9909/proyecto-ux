@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contacto - mgsalud. Envíanos un mensaje y te responderemos lo antes posible.">
+  <title>Contacto | mgsalud</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@100;200;300;400;500;600;700;800&family=Roboto:wght@100;200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css">
+  
+  <!-- CSS -->
+  <link rel="stylesheet" href="/css/variables.css">
+  <link rel="stylesheet" href="/css/reset.css">
+  <link rel="stylesheet" href="/css/styles.css">
+  
+  <style>
+    /* Contact Page Specific Styles */
+    .mg-contact {
+      padding: var(--mg-spacing-2xl) 0;
+    }
+    
+    .mg-contact__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--mg-spacing-2xl);
+    }
+    
+    .mg-contact__form-section {
+      background-color: var(--mg-white);
+      padding: var(--mg-spacing-xl);
+      border-radius: var(--mg-border-radius-lg);
+      box-shadow: var(--mg-shadow-sm);
+    }
+    
+    .mg-contact__form-title {
+      font-size: var(--mg-font-size-xl);
+      font-weight: 700;
+      color: var(--mg-dark);
+      margin-bottom: var(--mg-spacing-sm);
+    }
+    
+    .mg-contact__form-desc {
+      color: var(--mg-text-secondary);
+      margin-bottom: var(--mg-spacing-lg);
+    }
+    
+    .mg-contact__form {
+      display: flex;
+      flex-direction: column;
+      gap: var(--mg-spacing-md);
+    }
+    
+    .mg-contact__form-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--mg-spacing-xs);
+    }
+    
+    .mg-contact__form-group label {
+      font-size: var(--mg-font-size-sm);
+      font-weight: 600;
+      color: var(--mg-dark);
+    }
+    
+    .mg-contact__form-group label em {
+      color: #f00;
+      font-style: normal;
+    }
+    
+    .mg-contact__form-group input,
+    .mg-contact__form-group textarea {
+      padding: var(--mg-spacing-sm) var(--mg-spacing-md);
+      border: 1px solid var(--mg-border-color);
+      border-radius: var(--mg-border-radius);
+      font-size: var(--mg-font-size-base);
+      font-family: inherit;
+    }
+    
+    .mg-contact__form-group input:focus,
+    .mg-contact__form-group textarea:focus {
+      outline: none;
+      border-color: var(--mg-primary);
+    }
+    
+    .mg-contact__form-group textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+    
+    .mg-contact__form-required {
+      font-size: var(--mg-font-size-xs);
+      color: var(--mg-text-light);
+    }
+    
+    .mg-contact__form-submit {
+      padding: var(--mg-spacing-md) var(--mg-spacing-xl);
+      background-color: var(--mg-primary);
+      color: var(--mg-white);
+      font-size: var(--mg-font-size-base);
+      font-weight: 600;
+      text-transform: uppercase;
+      border: none;
+      border-radius: var(--mg-border-radius);
+      cursor: pointer;
+      transition: var(--mg-transition);
+    }
+    
+    .mg-contact__form-submit:hover {
+      background-color: var(--mg-primary-dark);
+    }
+    
+    .mg-contact__info-section h2 {
+      font-size: var(--mg-font-size-xl);
+      font-weight: 700;
+      color: var(--mg-dark);
+      margin-bottom: var(--mg-spacing-lg);
+    }
+    
+    .mg-contact__info-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--mg-spacing-md);
+      margin-bottom: var(--mg-spacing-xl);
+    }
+    
+    .mg-contact__info-item {
+      display: flex;
+      align-items: center;
+      gap: var(--mg-spacing-md);
+    }
+    
+    .mg-contact__info-item i {
+      width: 40px;
+      height: 40px;
+      background-color: var(--mg-primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--mg-white);
+    }
+    
+    .mg-contact__info-item a {
+      color: var(--mg-dark);
+      font-size: var(--mg-font-size-base);
+    }
+    
+    .mg-contact__info-item a:hover {
+      color: var(--mg-primary);
+    }
+    
+    .mg-contact__map {
+      width: 100%;
+      height: 300px;
+      border-radius: var(--mg-border-radius-lg);
+      overflow: hidden;
+    }
+    
+    .mg-contact__map iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+    
+    @media (max-width: 768px) {
+      .mg-contact__grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Bar -->
+  <mg-topbar></mg-topbar>
+  
+  <!-- Header -->
+  <mg-header></mg-header>
+  
+  <!-- Contact Content -->
+  <section class="mg-contact">
+    <div class="container">
+      <div class="mg-contact__grid">
+        <!-- Form Section -->
+        <div class="mg-contact__form-section">
+          <h2 class="mg-contact__form-title">Formulario de Contacto</h2>
+          <p class="mg-contact__form-desc">Envíanos un mensaje y te responderemos lo antes posible.</p>
+          
+          <form class="mg-contact__form" id="contactForm">
+            <div class="mg-contact__form-group">
+              <label for="email">E-mail <em>*</em></label>
+              <input type="email" id="email" name="email" required placeholder="Tu correo electrónico">
+            </div>
+            
+            <div class="mg-contact__form-group">
+              <label for="nombre">Nombre <em>*</em></label>
+              <input type="text" id="nombre" name="nombre" required placeholder="Tu nombre">
+            </div>
+            
+            <div class="mg-contact__form-group">
+              <label for="telefono">Teléfono</label>
+              <input type="tel" id="telefono" name="telefono" placeholder="Tu teléfono">
+            </div>
+            
+            <div class="mg-contact__form-group">
+              <label for="mensaje">Mensaje <em>*</em></label>
+              <textarea id="mensaje" name="mensaje" required placeholder="¿En qué podemos ayudarte?"></textarea>
+            </div>
+            
+            <p class="mg-contact__form-required">* Campos obligatorios</p>
+            
+            <button type="submit" class="mg-contact__form-submit">
+              <i class="fas fa-paper-plane"></i> Enviar
+            </button>
+          </form>
+        </div>
+        
+        <!-- Info Section -->
+        <div class="mg-contact__info-section">
+          <h2>Información de contacto</h2>
+          
+          <ul class="mg-contact__info-list">
+            <li class="mg-contact__info-item">
+              <i class="fas fa-envelope"></i>
+              <a href="mailto:contacto@mgsalud.cl">contacto@mgsalud.cl</a>
+            </li>
+            <li class="mg-contact__info-item">
+              <i class="fas fa-phone"></i>
+              <a href="tel:+56961244406">+56961244406</a>
+            </li>
+            <li class="mg-contact__info-item">
+              <i class="fas fa-map-marker-alt"></i>
+              <span>Temuco, Chile</span>
+            </li>
+          </ul>
+          
+          <div class="mg-contact__map">
+            <iframe 
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3116.8!2d-72.5960444!3d-38.7355734!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzjCsDQ0JzA1LjQiUyA3MsKwMzUnNDAuNCJXU8Kw0IhMzUuMCJXU8KoQmU!5e0!3m2!1sen!2scl!4v1234567890"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Footer -->
+  <mg-footer></mg-footer>
+  
+  <!-- WhatsApp Button -->
+  <mg-whatsapp-btn></mg-whatsapp-btn>
+  
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+  <script src="/components/mg-topbar.js"></script>
+  <script src="/components/mg-header.js"></script>
+  <script src="/components/mg-footer.js"></script>
+  <script src="/components/mg-whatsapp-btn.js"></script>
+  <script src="/js/app.js"></script>
+  
+  <script>
+    // Contact form handling
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const formData = new FormData(this);
+      const data = Object.fromEntries(formData.entries());
+      console.log('Form submitted:', data);
+      alert('Gracias por tu mensaje. Te responderemos pronto.');
+      this.reset();
+    });
+  </script>
+</body>
+</html>

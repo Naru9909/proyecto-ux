@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Producto - mgsalud">
+  <title>Producto | mgsalud</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@100;200;300;400;500;600;700;800&family=Roboto:wght@100;200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css">
+  
+  <!-- CSS -->
+  <link rel="stylesheet" href="/css/variables.css">
+  <link rel="stylesheet" href="/css/reset.css">
+  <link rel="stylesheet" href="/css/styles.css">
+  
+  <style>
+    /* Product Detail Page Specific Styles */
+    .mg-product {
+      padding: var(--mg-spacing-2xl) 0;
+    }
+    
+    .mg-product__breadcrumb {
+      font-size: var(--mg-font-size-sm);
+      color: var(--mg-text-secondary);
+      margin-bottom: var(--mg-spacing-lg);
+    }
+    
+    .mg-product__breadcrumb a {
+      color: var(--mg-primary);
+    }
+    
+    .mg-product__layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--mg-spacing-2xl);
+    }
+    
+    .mg-product__gallery {
+      position: relative;
+    }
+    
+    .mg-product__main-image {
+      width: 100%;
+      border-radius: var(--mg-border-radius-lg);
+      overflow: hidden;
+      background-color: var(--mg-white);
+      box-shadow: var(--mg-shadow-sm);
+    }
+    
+    .mg-product__main-image img {
+      width: 100%;
+      height: auto;
+    }
+    
+    .mg-product__thumbnails {
+      display: flex;
+      gap: var(--mg-spacing-sm);
+      margin-top: var(--mg-spacing-md);
+    }
+    
+    .mg-product__thumbnail {
+      width: 80px;
+      height: 80px;
+      border-radius: var(--mg-border-radius);
+      overflow: hidden;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: var(--mg-transition);
+    }
+    
+    .mg-product__thumbnail--active,
+    .mg-product__thumbnail:hover {
+      border-color: var(--mg-primary);
+    }
+    
+    .mg-product__thumbnail img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    
+    .mg-product__info {
+      background-color: var(--mg-white);
+      border-radius: var(--mg-border-radius-lg);
+      padding: var(--mg-spacing-xl);
+      box-shadow: var(--mg-shadow-sm);
+    }
+    
+    .mg-product__brand {
+      font-size: var(--mg-font-size-sm);
+      color: var(--mg-text-light);
+      text-transform: uppercase;
+      margin-bottom: var(--mg-spacing-xs);
+    }
+    
+    .mg-product__title {
+      font-size: var(--mg-font-size-2xl);
+      font-weight: 700;
+      color: var(--mg-dark);
+      margin-bottom: var(--mg-spacing-md);
+    }
+    
+    .mg-product__price {
+      font-size: var(--mg-font-size-2xl);
+      font-weight: 700;
+      color: var(--mg-primary);
+      margin-bottom: var(--mg-spacing-lg);
+    }
+    
+    .mg-product__description {
+      margin-bottom: var(--mg-spacing-lg);
+      padding-bottom: var(--mg-spacing-lg);
+      border-bottom: 1px solid var(--mg-border-color);
+    }
+    
+    .mg-product__description h4 {
+      font-size: var(--mg-font-size-base);
+      font-weight: 700;
+      color: var(--mg-dark);
+      margin-bottom: var(--mg-spacing-sm);
+    }
+    
+    .mg-product__description p {
+      font-size: var(--mg-font-size-sm);
+      color: var(--mg-text-secondary);
+      line-height: 1.6;
+      margin-bottom: var(--mg-spacing-sm);
+    }
+    
+    .mg-product__description ul {
+      list-style: disc;
+      padding-left: var(--mg-spacing-lg);
+      margin-bottom: var(--mg-spacing-sm);
+    }
+    
+    .mg-product__description li {
+      font-size: var(--mg-font-size-sm);
+      color: var(--mg-text-secondary);
+      margin-bottom: var(--mg-spacing-xs);
+    }
+    
+    .mg-product__stock {
+      font-size: var(--mg-font-size-sm);
+      color: var(--mg-text-secondary);
+      margin-bottom: var(--mg-spacing-lg);
+    }
+    
+    .mg-product__stock strong {
+      color: var(--mg-primary);
+    }
+    
+    .mg-product__actions {
+      display: flex;
+      align-items: center;
+      gap: var(--mg-spacing-md);
+      margin-bottom: var(--mg-spacing-lg);
+    }
+    
+    .mg-product__quantity {
+      display: flex;
+      align-items: center;
+      border: 1px solid var(--mg-border-color);
+      border-radius: var(--mg-border-radius);
+    }
+    
+    .mg-product__quantity-btn {
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--mg-font-size-lg);
+      color: var(--mg-dark);
+      background-color: var(--mg-gray-light);
+      transition: var(--mg-transition);
+    }
+    
+    .mg-product__quantity-btn:hover {
+      background-color: var(--mg-gray-lighter);
+    }
+    
+    .mg-product__quantity-input {
+      width: 60px;
+      height: 44px;
+      text-align: center;
+      border: none;
+      font-size: var(--mg-font-size-base);
+      font-weight: 600;
+    }
+    
+    .mg-product__add-btn {
+      flex: 1;
+      height: 50px;
+      background-color: var(--mg-primary);
+      color: var(--mg-white);
+      font-size: var(--mg-font-size-base);
+      font-weight: 600;
+      text-transform: uppercase;
+      border-radius: var(--mg-border-radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--mg-spacing-sm);
+      transition: var(--mg-transition);
+    }
+    
+    .mg-product__add-btn:hover {
+      background-color: var(--mg-primary-dark);
+      color: var(--mg-white);
+    }
+    
+    .mg-product__share {
+      display: flex;
+      align-items: center;
+      gap: var(--mg-spacing-md);
+      padding-top: var(--mg-spacing-md);
+    }
+    
+    .mg-product__share-label {
+      font-size: var(--mg-font-size-sm);
+      font-weight: 600;
+      color: var(--mg-dark);
+    }
+    
+    .mg-product__share-link {
+      width: 36px;
+      height: 36px;
+      background-color: var(--mg-gray-light);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--mg-dark);
+      font-size: var(--mg-font-size-base);
+      transition: var(--mg-transition);
+    }
+    
+    .mg-product__share-link:hover {
+      background-color: var(--mg-primary);
+      color: var(--mg-white);
+    }
+    
+    .mg-product__related {
+      margin-top: var(--mg-spacing-2xl);
+    }
+    
+    .mg-product__related-title {
+      font-size: var(--mg-font-size-xl);
+      font-weight: 700;
+      color: var(--mg-dark);
+      margin-bottom: var(--mg-spacing-lg);
+      text-align: center;
+    }
+    
+    .mg-product__related-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--mg-spacing-lg);
+    }
+    
+    .mg-product__related-card {
+      background-color: var(--mg-white);
+      border-radius: var(--mg-border-radius-lg);
+      overflow: hidden;
+      box-shadow: var(--mg-shadow-sm);
+      transition: var(--mg-transition);
+    }
+    
+    .mg-product__related-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--mg-shadow);
+    }
+    
+    .mg-product__related-link {
+      display: block;
+      text-decoration: none;
+      color: var(--mg-dark);
+    }
+    
+    .mg-product__related-image {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+    }
+    
+    .mg-product__related-info {
+      padding: var(--mg-spacing-md);
+    }
+    
+    .mg-product__related-brand {
+      font-size: var(--mg-font-size-xs);
+      color: var(--mg-text-light);
+      text-transform: uppercase;
+    }
+    
+    .mg-product__related-name {
+      font-size: var(--mg-font-size-sm);
+      font-weight: 600;
+      margin: var(--mg-spacing-xs) 0;
+    }
+    
+    .mg-product__related-price {
+      font-size: var(--mg-font-size-base);
+      font-weight: 700;
+      color: var(--mg-primary);
+    }
+    
+    @media (max-width: 992px) {
+      .mg-product__layout {
+        grid-template-columns: 1fr;
+      }
+      
+      .mg-product__related-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    
+    @media (max-width: 576px) {
+      .mg-product__actions {
+        flex-direction: column;
+      }
+      
+      .mg-product__quantity {
+        width: 100%;
+      }
+      
+      .mg-product__add-btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Bar -->
+  <mg-topbar></mg-topbar>
+  
+  <!-- Header -->
+  <mg-header></mg-header>
+  
+  <!-- Product Content -->
+  <section class="mg-product">
+    <div class="container">
+      <div class="mg-product__breadcrumb">
+        <a href="/">Inicio</a> / <a href="/views/productos.html">Productos</a> / <span id="productBreadcrumb">Producto</span>
+      </div>
+      
+      <div class="mg-product__layout">
+        <!-- Gallery -->
+        <div class="mg-product__gallery">
+          <div class="mg-product__main-image">
+            <img id="mainImage" src="/utils/images/producto-thumb1.jpg" alt="Producto">
+          </div>
+          <div class="mg-product__thumbnails" id="thumbnails">
+            <div class="mg-product__thumbnail mg-product__thumbnail--active">
+              <img src="/utils/images/producto-thumb1.jpg" alt="Thumbnail 1">
+            </div>
+            <div class="mg-product__thumbnail">
+              <img src="/utils/images/producto-thumb1.jpg" alt="Thumbnail 2">
+            </div>
+          </div>
+        </div>
+        
+        <!-- Info -->
+        <div class="mg-product__info">
+          <p class="mg-product__brand" id="productBrand">BLUNDING</p>
+          <h1 class="mg-product__title" id="productTitle">Inmovilizador de dedo pulgar 12-14 años</h1>
+          <p class="mg-product__price" id="productPrice">$4.990</p>
+          
+          <div class="mg-product__description">
+            <h4>Descripción</h4>
+            <p>Fabricado con materiales Hipoalergénicos.</p>
+            <p>Con férula de aluminio fija y ajustable con cierre de contacto.</p>
+            <p><strong>Indicación</strong></p>
+            <ul>
+              <li>Lesiones en las articulaciones del pulgar, metacarpo falángica y carpo metacarpiana.</li>
+              <li>Laxitud ligamentosa del pulgar.</li>
+            </ul>
+            <p><strong>Se recomienda utilizar este producto bajo prescripción médica.</strong></p>
+            <p>Cara Interna: 50% Algodón / 50% Poliéster.</p>
+            <p>Cara Externa: 100% Poliéster.</p>
+            <p>Férula: 100% Aluminio.</p>
+            <p>Cierre de Contacto: 100% Nylon.</p>
+          </div>
+          
+          <p class="mg-product__stock">Solo quedan <strong id="productStock">4</strong> unidades de este producto</p>
+          
+          <div class="mg-product__actions">
+            <div class="mg-product__quantity">
+              <button class="mg-product__quantity-btn mg-product__quantity-btn--minus">-</button>
+              <input type="number" value="1" min="1" max="10" class="mg-product__quantity-input" id="productQty">
+              <button class="mg-product__quantity-btn mg-product__quantity-btn--plus">+</button>
+            </div>
+            <button class="mg-product__add-btn" id="addToCartBtn">
+              <i class="fas fa-cart-plus"></i> Añadir al Carro
+            </button>
+          </div>
+          
+          <div class="mg-product__share">
+            <span class="mg-product__share-label">Compartir:</span>
+            <a href="#" class="mg-product__share-link" aria-label="Facebook">
+              <i class="fab fa-facebook-f"></i>
+            </a>
+            <a href="#" class="mg-product__share-link" aria-label="WhatsApp">
+              <i class="fab fa-whatsapp"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Related Products -->
+      <div class="mg-product__related">
+        <h2 class="mg-product__related-title">También te puede interesar</h2>
+        <div class="mg-product__related-grid" id="relatedProducts">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Footer -->
+  <mg-footer></mg-footer>
+  
+  <!-- WhatsApp Button -->
+  <mg-whatsapp-btn></mg-whatsapp-btn>
+  
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+  <script src="/components/mg-topbar.js"></script>
+  <script src="/components/mg-header.js"></script>
+  <script src="/components/mg-footer.js"></script>
+  <script src="/components/mg-whatsapp-btn.js"></script>
+  <script src="/js/app.js"></script>
+  
+  <script>
+    // Product data
+    const products = [
+      { id: 'prod-001', name: 'Inmovilizador de dedo pulgar 12-14 años', brand: 'BLUNDING', price: '$4.990', priceNum: 4990, image: '/utils/images/producto-thumb1.jpg', stock: 4, url: '/views/producto.html?id=prod-001' },
+      { id: 'prod-002', name: 'Inmovilizador de dedo pulgar 8-10 años', brand: 'BLUNDING', price: '$4.990', priceNum: 4990, image: '/utils/images/producto-thumb2.jpg', stock: 10, url: '/views/producto.html?id=prod-002' },
+      { id: 'prod-003', name: 'Muñequera inmovilizadora 4-6 años', brand: 'BLUNDING', price: '$7.990', priceNum: 7990, image: '/utils/images/producto-thumb3.jpg', stock: 8, url: '/views/producto.html?id=prod-003' },
+      { id: 'prod-004', name: 'Inmovilizador de codo 4-6 años', brand: 'BLUNDING', price: '$4.990', priceNum: 4990, image: '/utils/images/producto-thumb4.jpg', stock: 6, url: '/views/producto.html?id=prod-004' },
+      { id: 'prod-005', name: 'Inmovilizador de clavícula 4-6 años', brand: 'BLUNDING', price: '$9.990', priceNum: 9990, image: '/utils/images/producto-thumb5.jpg', stock: 5, url: '/views/producto.html?id=prod-005' },
+      { id: 'prod-006', name: 'Inmovilizador de hombro 4-6 años', brand: 'BLUNDING', price: '$9.990', priceNum: 9990, image: '/utils/images/producto-thumb6.jpg', stock: 7, url: '/views/producto.html?id=prod-006' },
+      { id: 'prod-007', name: 'Collar cervical Filadelfia', brand: 'BLUNDING', price: '$19.990', priceNum: 19990, image: '/utils/images/producto-thumb7.jpg', stock: 3, url: '/views/producto.html?id=prod-007' },
+      { id: 'prod-008', name: 'Collar cervical blando', brand: 'BLUNDING', price: '$5.990', priceNum: 5990, image: '/utils/images/producto-thumb8.jpg', stock: 12, url: '/views/producto.html?id=prod-008' },
+      { id: 'prod-009', name: 'Cabezal de轮椅', brand: 'MGSALUD', price: '$18.990', priceNum: 18990, image: '/utils/images/producto-thumb9.jpg', stock: 6, url: '/views/producto.html?id=prod-009' },
+      { id: 'prod-010', name: 'Cabezal de wheelchair', brand: 'MGSALUD', price: '$18.990', priceNum: 18990, image: '/utils/images/producto-thumb10.jpg', stock: 8, url: '/views/producto.html?id=prod-010' },
+      { id: 'prod-011', name: 'Calzón下水', brand: 'MGSALUD', price: '$12.990', priceNum: 12990, image: '/utils/images/producto-thumb11.jpg', stock: 5, url: '/views/producto.html?id=prod-011' },
+      { id: 'prod-012', name: 'Inmovilizador de rodilla', brand: 'MGSALUD', price: '$14.990', priceNum: 14990, image: '/utils/images/producto-thumb12.jpg', stock: 9, url: '/views/producto.html?id=prod-012' },
+      { id: 'prod-013', name: 'Órtesis de rodilla', brand: 'MGSALUD', price: '$22.990', priceNum: 22990, image: '/utils/images/producto-thumb13.jpg', stock: 4, url: '/views/producto.html?id=prod-013' },
+      { id: 'prod-014', name: 'Cabezal demaletín', brand: 'MGSALUD', price: '$16.990', priceNum: 16990, image: '/utils/images/producto-thumb14.jpg', stock: 7, url: '/views/producto.html?id=prod-014' },
+      { id: 'prod-015', name: 'Bolso de medico', brand: 'MGSALUD', price: '$11.990', priceNum: 11990, image: '/utils/images/producto-thumb15.jpg', stock: 11, url: '/views/producto.html?id=prod-015' },
+      { id: 'prod-016', name: 'Bolso médico', brand: 'MGSALUD', price: '$13.990', priceNum: 13990, image: '/utils/images/producto-thumb16.jpg', stock: 6, url: '/views/producto.html?id=prod-016' },
+      { id: 'prod-017', name: 'Bolso kaki', brand: 'MGSALUD', price: '$9.990', priceNum: 9990, image: '/utils/images/producto-thumb17.jpg', stock: 8, url: '/views/producto.html?id=prod-017' },
+      { id: 'prod-018', name: 'Bolso reporter', brand: 'MGSALUD', price: '$10.990', priceNum: 10990, image: '/utils/images/producto-thumb18.jpg', stock: 10, url: '/views/producto.html?id=prod-018' },
+      { id: 'prod-019', name: '一次性医疗', brand: 'MGSALUD', price: '$15.990', priceNum: 15990, image: '/utils/images/producto-thumb19.jpg', stock: 5, url: '/views/producto.html?id=prod-019' },
+      { id: 'prod-020', name: 'Medical一次性', brand: 'MGSALUD', price: '$17.990', priceNum: 17990, image: '/utils/images/producto-thumb20.jpg', stock: 7, url: '/views/producto.html?id=prod-020' },
+      { id: 'prod-021', name: 'Cabezal debolso', brand: 'MGSALUD', price: '$19.990', priceNum: 19990, image: '/utils/images/producto-thumb21.jpg', stock: 4, url: '/views/producto.html?id=prod-021' },
+      { id: 'prod-022', name: 'Maletín демо', brand: 'MGSALUD', price: '$21.990', priceNum: 21990, image: '/utils/images/producto-thumb22.jpg', stock: 6, url: '/views/producto.html?id=prod-022' },
+      { id: 'prod-023', name: 'Maletín negro', brand: 'MGSALUD', price: '$24.990', priceNum: 24990, image: '/utils/images/producto-thumb23.jpg', stock: 3, url: '/views/producto.html?id=prod-023' },
+      { id: 'prod-024', name: 'Bolso сlinico', brand: 'MGSALUD', price: '$14.990', priceNum: 14990, image: '/utils/images/producto-thumb24.jpg', stock: 8, url: '/views/producto.html?id=prod-024' },
+    ];
+    
+    // Get product ID from URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const productId = urlParams.get('id') || 'prod-001';
+    const product = products.find(p => p.id === productId) || products[0];
+    
+    // Update page with product data
+    document.getElementById('productBreadcrumb').textContent = product.name;
+    document.getElementById('productBrand').textContent = product.brand;
+    document.getElementById('productTitle').textContent = product.name;
+    document.getElementById('productPrice').textContent = product.price;
+    document.getElementById('mainImage').src = product.image;
+    document.getElementById('productStock').textContent = product.stock;
+    document.title = product.name + ' | mgsalud';
+    
+    // Quantity controls
+    const qtyInput = document.getElementById('productQty');
+    document.querySelector('.mg-product__quantity-btn--minus').addEventListener('click', () => {
+      const value = parseInt(qtyInput.value) || 1;
+      if (value > 1) qtyInput.value = value - 1;
+    });
+    
+    document.querySelector('.mg-product__quantity-btn--plus').addEventListener('click', () => {
+      const value = parseInt(qtyInput.value) || 1;
+      if (value < 10) qtyInput.value = value + 1;
+    });
+    
+    // Add to cart
+    document.getElementById('addToCartBtn').addEventListener('click', function() {
+      if (window.CartManager) {
+        window.CartManager.addItem({
+          id: product.id,
+          name: product.name,
+          brand: product.brand,
+          price: product.price,
+          image: product.image,
+          url: product.url,
+          quantity: parseInt(qtyInput.value) || 1
+        });
+        
+        this.innerHTML = '<i class="fas fa-check"></i> Añadido al Carro';
+        setTimeout(() => {
+          this.innerHTML = '<i class="fas fa-cart-plus"></i> Añadir al Carro';
+        }, 2000);
+      }
+    });
+    
+    // Render related products (excluding current)
+    const related = products.filter(p => p.id !== product.id).slice(0, 4);
+    document.getElementById('relatedProducts').innerHTML = related.map(p => `
+      <div class="mg-product__related-card">
+        <a href="/views/producto.html?id=${p.id}" class="mg-product__related-link">
+          <img src="${p.image}" alt="${p.name}" class="mg-product__related-image">
+          <div class="mg-product__related-info">
+            <span class="mg-product__related-brand">${p.brand}</span>
+            <h4 class="mg-product__related-name">${p.name}</h4>
+            <span class="mg-product__related-price">${p.price}</span>
+          </div>
+        </a>
+      </div>
+    `).join('');
+    
+    // Thumbnail click to change main image
+    document.querySelectorAll('.mg-product__thumbnail').forEach(thumb => {
+      thumb.addEventListener('click', function() {
+        const img = this.querySelector('img').src;
+        document.getElementById('mainImage').src = img;
+        document.querySelectorAll('.mg-product__thumbnail').forEach(t => t.classList.remove('mg-product__thumbnail--active'));
+        this.classList.add('mg-product__thumbnail--active');
+      });
+    });
+  </script>
+</body>
+</html>

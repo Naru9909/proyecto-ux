@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Productos - mgsalud. Artículos ortopédicos y de salud.">
+  <title>PRODUCTOS | mgsalud</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@100;200;300;400;500;600;700;800&family=Roboto:wght@100;200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css">
+  
+  <!-- CSS -->
+  <link rel="stylesheet" href="/css/variables.css">
+  <link rel="stylesheet" href="/css/reset.css">
+  <link rel="stylesheet" href="/css/styles.css">
+  
+  <style>
+    /* Products Page Specific Styles */
+    .mg-products-page {
+      padding: var(--mg-spacing-2xl) 0;
+    }
+    
+    .mg-products-page__header {
+      text-align: center;
+      margin-bottom: var(--mg-spacing-xl);
+    }
+    
+    .mg-products-page__title {
+      font-size: var(--mg-font-size-2xl);
+      font-weight: 700;
+      color: var(--mg-dark);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    
+    .mg-products-page__layout {
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      gap: var(--mg-spacing-xl);
+    }
+    
+    .mg-products-page__sidebar {
+      background-color: var(--mg-white);
+      border-radius: var(--mg-border-radius-lg);
+      padding: var(--mg-spacing-lg);
+      box-shadow: var(--mg-shadow-sm);
+      height: fit-content;
+    }
+    
+    .mg-products-page__category-title {
+      font-size: var(--mg-font-size-base);
+      font-weight: 700;
+      color: var(--mg-dark);
+      margin-bottom: var(--mg-spacing-md);
+      text-transform: uppercase;
+    }
+    
+    .mg-products-page__category-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--mg-spacing-xs);
+    }
+    
+    .mg-products-page__category-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: var(--mg-spacing-sm);
+      color: var(--mg-dark);
+      font-size: var(--mg-font-size-sm);
+      border-radius: var(--mg-border-radius);
+      transition: var(--mg-transition);
+    }
+    
+    .mg-products-page__category-link:hover,
+    .mg-products-page__category-link--active {
+      background-color: var(--mg-primary);
+      color: var(--mg-white);
+    }
+    
+    .mg-products-page__filter-section {
+      margin-top: var(--mg-spacing-lg);
+      padding-top: var(--mg-spacing-lg);
+      border-top: 1px solid var(--mg-border-color);
+    }
+    
+    .mg-products-page__filter-title {
+      font-size: var(--mg-font-size-sm);
+      font-weight: 700;
+      color: var(--mg-dark);
+      margin-bottom: var(--mg-spacing-md);
+      text-transform: uppercase;
+    }
+    
+    .mg-products-page__price-filter {
+      display: flex;
+      flex-direction: column;
+      gap: var(--mg-spacing-sm);
+    }
+    
+    .mg-products-page__price-input {
+      display: flex;
+      flex-direction: column;
+      gap: var(--mg-spacing-xs);
+    }
+    
+    .mg-products-page__price-input label {
+      font-size: var(--mg-font-size-xs);
+      color: var(--mg-text-secondary);
+    }
+    
+    .mg-products-page__price-input input {
+      padding: var(--mg-spacing-sm);
+      border: 1px solid var(--mg-border-color);
+      border-radius: var(--mg-border-radius);
+      font-size: var(--mg-font-size-sm);
+    }
+    
+    .mg-products-page__filter-btn {
+      width: 100%;
+      padding: var(--mg-spacing-sm);
+      background-color: var(--mg-primary);
+      color: var(--mg-white);
+      border: none;
+      border-radius: var(--mg-border-radius);
+      font-size: var(--mg-font-size-sm);
+      cursor: pointer;
+      transition: var(--mg-transition);
+    }
+    
+    .mg-products-page__filter-btn:hover {
+      background-color: var(--mg-primary-dark);
+    }
+    
+    .mg-products-page__main {
+      flex: 1;
+    }
+    
+    .mg-products-page__toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--mg-spacing-lg);
+      padding: var(--mg-spacing-md);
+      background-color: var(--mg-white);
+      border-radius: var(--mg-border-radius-lg);
+      box-shadow: var(--mg-shadow-sm);
+    }
+    
+    .mg-products-page__count {
+      font-size: var(--mg-font-size-sm);
+      color: var(--mg-text-secondary);
+    }
+    
+    .mg-products-page__count strong {
+      color: var(--mg-dark);
+    }
+    
+    .mg-products-page__sort {
+      display: flex;
+      align-items: center;
+      gap: var(--mg-spacing-sm);
+    }
+    
+    .mg-products-page__sort-label {
+      font-size: var(--mg-font-size-sm);
+      color: var(--mg-text-secondary);
+    }
+    
+    .mg-products-page__sort-select {
+      padding: var(--mg-spacing-xs) var(--mg-spacing-sm);
+      border: 1px solid var(--mg-border-color);
+      border-radius: var(--mg-border-radius);
+      font-size: var(--mg-font-size-sm);
+      cursor: pointer;
+    }
+    
+    .mg-products-page__grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: var(--mg-spacing-lg);
+    }
+    
+    .mg-products-page__card {
+      background-color: var(--mg-white);
+      border-radius: var(--mg-border-radius-lg);
+      overflow: hidden;
+      box-shadow: var(--mg-shadow-sm);
+      transition: var(--mg-transition);
+    }
+    
+    .mg-products-page__card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--mg-shadow);
+    }
+    
+    .mg-products-page__card-link {
+      display: block;
+      text-decoration: none;
+      color: var(--mg-dark);
+    }
+    
+    .mg-products-page__card-image {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+    
+    .mg-products-page__card-info {
+      padding: var(--mg-spacing-md);
+    }
+    
+    .mg-products-page__card-brand {
+      font-size: var(--mg-font-size-xs);
+      color: var(--mg-text-light);
+      text-transform: uppercase;
+    }
+    
+    .mg-products-page__card-name {
+      font-size: var(--mg-font-size-sm);
+      font-weight: 600;
+      margin: var(--mg-spacing-xs) 0;
+      line-height: 1.3;
+    }
+    
+    .mg-products-page__card-price {
+      font-size: var(--mg-font-size-lg);
+      font-weight: 700;
+      color: var(--mg-primary);
+    }
+    
+    .mg-products-page__card-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--mg-spacing-sm);
+      padding: 0 var(--mg-spacing-md) var(--mg-spacing-md);
+    }
+    
+    .mg-products-page__qty {
+      display: flex;
+      align-items: center;
+      border: 1px solid var(--mg-border-color);
+      border-radius: var(--mg-border-radius);
+    }
+    
+    .mg-products-page__qty-btn {
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--mg-font-size-base);
+      color: var(--mg-dark);
+      background-color: var(--mg-gray-light);
+    }
+    
+    .mg-products-page__qty-btn:hover {
+      background-color: var(--mg-gray-lighter);
+    }
+    
+    .mg-products-page__qty-input {
+      width: 50px;
+      height: 32px;
+      text-align: center;
+      border: none;
+      font-size: var(--mg-font-size-sm);
+    }
+    
+    .mg-products-page__add-btn {
+      flex: 1;
+      height: 40px;
+      background-color: var(--mg-primary);
+      color: var(--mg-white);
+      border-radius: var(--mg-border-radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--mg-font-size-lg);
+      transition: var(--mg-transition);
+    }
+    
+    .mg-products-page__add-btn:hover {
+      background-color: var(--mg-primary-dark);
+    }
+    
+    @media (max-width: 992px) {
+      .mg-products-page__layout {
+        grid-template-columns: 1fr;
+      }
+      
+      .mg-products-page__sidebar {
+        display: none;
+      }
+    }
+    
+    @media (max-width: 576px) {
+      .mg-products-page__toolbar {
+        flex-direction: column;
+        gap: var(--mg-spacing-sm);
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Bar -->
+  <mg-topbar></mg-topbar>
+  
+  <!-- Header -->
+  <mg-header></mg-header>
+  
+  <!-- Products Content -->
+  <section class="mg-products-page">
+    <div class="container">
+      <div class="mg-products-page__header">
+        <h1 class="mg-products-page__title">PRODUCTOS</h1>
+      </div>
+      
+      <div class="mg-products-page__layout">
+        <!-- Sidebar -->
+        <aside class="mg-products-page__sidebar">
+          <h3 class="mg-products-page__category-title">Categorías</h3>
+          <ul class="mg-products-page__category-list">
+            <li>
+              <a href="/views/productos.html" class="mg-products-page__category-link mg-products-page__category-link--active">
+                Artículos Ortopédicos <i class="fas fa-chevron-down"></i>
+              </a>
+            </li>
+          </ul>
+          
+          <div class="mg-products-page__filter-section">
+            <h3 class="mg-products-page__filter-title">Filtrar por</h3>
+            <div class="mg-products-page__price-filter">
+              <div class="mg-products-page__price-input">
+                <label for="price-from">Desde</label>
+                <input type="number" id="price-from" placeholder="$0">
+              </div>
+              <div class="mg-products-page__price-input">
+                <label for="price-to">Hasta</label>
+                <input type="number" id="price-to" placeholder="$999.999">
+              </div>
+              <button class="mg-products-page__filter-btn">
+                <i class="fas fa-arrow-right"></i> Filtrar
+              </button>
+            </div>
+          </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <div class="mg-products-page__main">
+          <div class="mg-products-page__toolbar">
+            <p class="mg-products-page__count">
+              <strong>24</strong> Producto(s)
+            </p>
+            <div class="mg-products-page__sort">
+              <label class="mg-products-page__sort-label">Ordenar por:</label>
+              <select class="mg-products-page__sort-select" id="sortSelect">
+                <option value="position">Posición</option>
+                <option value="name-asc">Nombre: A a la Z</option>
+                <option value="name-desc">Nombre: Z a A</option>
+                <option value="price-asc">Precio: de menor a mayor</option>
+                <option value="price-desc">Precio: de mayor a menor</option>
+              </select>
+            </div>
+          </div>
+          
+          <div class="mg-products-page__grid" id="productsGrid">
+            <!-- Products will be rendered by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Footer -->
+  <mg-footer></mg-footer>
+  
+  <!-- WhatsApp Button -->
+  <mg-whatsapp-btn></mg-whatsapp-btn>
+  
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+  <script src="/components/mg-topbar.js"></script>
+  <script src="/components/mg-header.js"></script>
+  <script src="/components/mg-footer.js"></script>
+  <script src="/components/mg-whatsapp-btn.js"></script>
+  <script src="/js/app.js"></script>
+  
+  <script>
+    // Products data
+    const products = [
+      { id: 'prod-001', name: 'Inmovilizador de dedo pulgar 12-14 años', brand: 'BLUNDING', price: '$4.990', image: '/utils/images/producto-thumb1.jpg', url: '/views/producto.html?id=prod-001' },
+      { id: 'prod-002', name: 'Inmovilizador de dedo pulgar 8-10 años', brand: 'BLUNDING', price: '$4.990', image: '/utils/images/producto-thumb2.jpg', url: '/views/producto.html?id=prod-002' },
+      { id: 'prod-003', name: 'Muñequera inmovilizadora 4-6 años', brand: 'BLUNDING', price: '$7.990', image: '/utils/images/producto-thumb3.jpg', url: '/views/producto.html?id=prod-003' },
+      { id: 'prod-004', name: 'Inmovilizador de codo 4-6 años', brand: 'BLUNDING', price: '$4.990', image: '/utils/images/producto-thumb4.jpg', url: '/views/producto.html?id=prod-004' },
+      { id: 'prod-005', name: 'Inmovilizador de clavícula 4-6 años', brand: 'BLUNDING', price: '$9.990', image: '/utils/images/producto-thumb5.jpg', url: '/views/producto.html?id=prod-005' },
+      { id: 'prod-006', name: 'Inmovilizador de hombro 4-6 años', brand: 'BLUNDING', price: '$9.990', image: '/utils/images/producto-thumb6.jpg', url: '/views/producto.html?id=prod-006' },
+      { id: 'prod-007', name: 'Collar cervical Filadelfia', brand: 'BLUNDING', price: '$19.990', image: '/utils/images/producto-thumb7.jpg', url: '/views/producto.html?id=prod-007' },
+      { id: 'prod-008', name: 'Collar cervical blando', brand: 'BLUNDING', price: '$5.990', image: '/utils/images/producto-thumb8.jpg', url: '/views/producto.html?id=prod-008' },
+      { id: 'prod-009', name: 'Cabezal de轮椅', brand: 'MGSALUD', price: '$18.990', image: '/utils/images/producto-thumb9.jpg', url: '/views/producto.html?id=prod-009' },
+      { id: 'prod-010', name: 'Cabezal de wheelchair', brand: 'MGSALUD', price: '$18.990', image: '/utils/images/producto-thumb10.jpg', url: '/views/producto.html?id=prod-010' },
+      { id: 'prod-011', name: 'Calzón下水', brand: 'MGSALUD', price: '$12.990', image: '/utils/images/producto-thumb11.jpg', url: '/views/producto.html?id=prod-011' },
+      { id: 'prod-012', name: 'Inmovilizador de rodilla', brand: 'MGSALUD', price: '$14.990', image: '/utils/images/producto-thumb12.jpg', url: '/views/producto.html?id=prod-012' },
+      { id: 'prod-013', name: 'Órtesis de rodilla', brand: 'MGSALUD', price: '$22.990', image: '/utils/images/producto-thumb13.jpg', url: '/views/producto.html?id=prod-013' },
+      { id: 'prod-014', name: 'Cabezal demaletín', brand: 'MGSALUD', price: '$16.990', image: '/utils/images/producto-thumb14.jpg', url: '/views/producto.html?id=prod-014' },
+      { id: 'prod-015', name: 'Bolso de medico', brand: 'MGSALUD', price: '$11.990', image: '/utils/images/producto-thumb15.jpg', url: '/views/producto.html?id=prod-015' },
+      { id: 'prod-016', name: 'Bolso médico', brand: 'MGSALUD', price: '$13.990', image: '/utils/images/producto-thumb16.jpg', url: '/views/producto.html?id=prod-016' },
+      { id: 'prod-017', name: 'Bolso kaki', brand: 'MGSALUD', price: '$9.990', image: '/utils/images/producto-thumb17.jpg', url: '/views/producto.html?id=prod-017' },
+      { id: 'prod-018', name: 'Bolso reporter', brand: 'MGSALUD', price: '$10.990', image: '/utils/images/producto-thumb18.jpg', url: '/views/producto.html?id=prod-018' },
+      { id: 'prod-019', name: '一次性医疗', brand: 'MGSALUD', price: '$15.990', image: '/utils/images/producto-thumb19.jpg', url: '/views/producto.html?id=prod-019' },
+      { id: 'prod-020', name: 'Medical一次性', brand: 'MGSALUD', price: '$17.990', image: '/utils/images/producto-thumb20.jpg', url: '/views/producto.html?id=prod-020' },
+      { id: 'prod-021', name: 'Cabezal debolso', brand: 'MGSALUD', price: '$19.990', image: '/utils/images/producto-thumb21.jpg', url: '/views/producto.html?id=prod-021' },
+      { id: 'prod-022', name: 'Maletín демо', brand: 'MGSALUD', price: '$21.990', image: '/utils/images/producto-thumb22.jpg', url: '/views/producto.html?id=prod-022' },
+      { id: 'prod-023', name: 'Maletín negro', brand: 'MGSALUD', price: '$24.990', image: '/utils/images/producto-thumb23.jpg', url: '/views/producto.html?id=prod-023' },
+      { id: 'prod-024', name: 'Bolso сlinico', brand: 'MGSALUD', price: '$14.990', image: '/utils/images/producto-thumb24.jpg', url: '/views/producto.html?id=prod-024' },
+    ];
+    
+    function renderProducts(productsToRender) {
+      const grid = document.getElementById('productsGrid');
+      grid.innerHTML = productsToRender.map(product => `
+        <div class="mg-products-page__card" data-product-id="${product.id}">
+          <a href="${product.url}" class="mg-products-page__card-link">
+            <img src="${product.image}" alt="${product.name}" class="mg-products-page__card-image">
+            <div class="mg-products-page__card-info">
+              <span class="mg-products-page__card-brand">${product.brand}</span>
+              <h4 class="mg-products-page__card-name">${product.name}</h4>
+              <span class="mg-products-page__card-price">${product.price}</span>
+            </div>
+          </a>
+          <div class="mg-products-page__card-actions">
+            <div class="mg-products-page__qty">
+              <button class="mg-products-page__qty-btn mg-products-page__qty-btn--minus">-</button>
+              <input type="number" value="1" min="1" class="mg-products-page__qty-input" data-product-id="${product.id}">
+              <button class="mg-products-page__qty-btn mg-products-page__qty-btn--plus">+</button>
+            </div>
+            <button class="mg-products-page__add-btn" data-product-id="${product.id}">
+              <i class="fas fa-cart-plus"></i>
+            </button>
+          </div>
+        </div>
+      `).join('');
+      
+      // Bind events
+      bindProductEvents();
+    }
+    
+    function bindProductEvents() {
+      // Quantity buttons
+      document.querySelectorAll('.mg-products-page__qty-btn--minus').forEach(btn => {
+        btn.addEventListener('click', function() {
+          const input = this.closest('.mg-products-page__qty').querySelector('input');
+          const value = parseInt(input.value) || 1;
+          if (value > 1) input.value = value - 1;
+        });
+      });
+      
+      document.querySelectorAll('.mg-products-page__qty-btn--plus').forEach(btn => {
+        btn.addEventListener('click', function() {
+          const input = this.closest('.mg-products-page__qty').querySelector('input');
+          const value = parseInt(input.value) || 1;
+          input.value = value + 1;
+        });
+      });
+      
+      // Add to cart
+      document.querySelectorAll('.mg-products-page__add-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+          const productId = this.dataset.productId;
+          const product = products.find(p => p.id === productId);
+          const input = document.querySelector(`.mg-products-page__qty-input[data-product-id="${productId}"]`);
+          const quantity = parseInt(input?.value) || 1;
+          
+          if (window.CartManager) {
+            window.CartManager.addItem({ ...product, quantity });
+            
+            // Feedback
+            this.innerHTML = '<i class="fas fa-check"></i>';
+            setTimeout(() => {
+              this.innerHTML = '<i class="fas fa-cart-plus"></i>';
+            }, 1000);
+          }
+        });
+      });
+    }
+    
+    // Sort handler
+    document.getElementById('sortSelect')?.addEventListener('change', function() {
+      let sorted = [...products];
+      switch(this.value) {
+        case 'name-asc':
+          sorted.sort((a, b) => a.name.localeCompare(b.name));
+          break;
+        case 'name-desc':
+          sorted.sort((a, b) => b.name.localeCompare(a.name));
+          break;
+        case 'price-asc':
+          sorted.sort((a, b) => parseInt(a.price) - parseInt(b.price));
+          break;
+        case 'price-desc':
+          sorted.sort((a, b) => parseInt(b.price) - parseInt(a.price));
+          break;
+      }
+      renderProducts(sorted);
+    });
+    
+    // Initial render
+    document.addEventListener('DOMContentLoaded', () => {
+      renderProducts(products);
+    });
+  </script>
+</body>
+</html>

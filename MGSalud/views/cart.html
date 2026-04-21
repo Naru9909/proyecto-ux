@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Carro de Compras - mgsalud">
+  <title>Carro de Compras | mgsalud</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@100;200;300;400;500;600;700;800&family=Roboto:wght@100;200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css">
+  
+  <!-- CSS -->
+  <link rel="stylesheet" href="/css/variables.css">
+  <link rel="stylesheet" href="/css/reset.css">
+  <link rel="stylesheet" href="/css/styles.css">
+  
+  <style>
+    /* Cart Page Specific Styles */
+    .mg-cart {
+      padding: var(--mg-spacing-2xl) 0;
+      min-height: 60vh;
+    }
+    
+    .mg-cart__header {
+      margin-bottom: var(--mg-spacing-xl);
+    }
+    
+    .mg-cart__title {
+      font-size: var(--mg-font-size-2xl);
+      font-weight: 700;
+      color: var(--mg-dark);
+    }
+    
+    .mg-cart__steps {
+      display: flex;
+      justify-content: center;
+      gap: var(--mg-spacing-xl);
+      margin-bottom: var(--mg-spacing-xl);
+      padding: var(--mg-spacing-md);
+      background-color: var(--mg-gray-light);
+      border-radius: var(--mg-border-radius-lg);
+    }
+    
+    .mg-cart__step {
+      display: flex;
+      align-items: center;
+      gap: var(--mg-spacing-sm);
+      color: var(--mg-text-light);
+      font-size: var(--mg-font-size-sm);
+    }
+    
+    .mg-cart__step--active {
+      color: var(--mg-primary);
+      font-weight: 600;
+    }
+    
+    .mg-cart__step-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background-color: var(--mg-gray-lighter);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--mg-font-size-xs);
+    }
+    
+    .mg-cart__step--active .mg-cart__step-icon {
+      background-color: var(--mg-primary);
+      color: var(--mg-white);
+    }
+    
+    .mg-cart__table-wrapper {
+      background-color: var(--mg-white);
+      border-radius: var(--mg-border-radius-lg);
+      box-shadow: var(--mg-shadow-sm);
+      overflow: hidden;
+      margin-bottom: var(--mg-spacing-xl);
+    }
+    
+    .mg-cart__table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    
+    .mg-cart__table th {
+      padding: var(--mg-spacing-md);
+      text-align: left;
+      font-size: var(--mg-font-size-sm);
+      font-weight: 600;
+      color: var(--mg-text-secondary);
+      background-color: var(--mg-gray-light);
+      border-bottom: 1px solid var(--mg-border-color);
+    }
+    
+    .mg-cart__table td {
+      padding: var(--mg-spacing-md);
+      border-bottom: 1px solid var(--mg-border-color);
+      vertical-align: middle;
+    }
+    
+    .mg-cart__item {
+      transition: var(--mg-transition);
+    }
+    
+    .mg-cart__item:hover {
+      background-color: var(--mg-gray-light);
+    }
+    
+    .mg-cart__item-link {
+      display: flex;
+      align-items: center;
+      gap: var(--mg-spacing-md);
+      text-decoration: none;
+      color: var(--mg-dark);
+    }
+    
+    .mg-cart__item-image {
+      width: 80px;
+      height: 80px;
+      object-fit: cover;
+      border-radius: var(--mg-border-radius);
+    }
+    
+    .mg-cart__item-name {
+      font-size: var(--mg-font-size-base);
+      font-weight: 600;
+    }
+    
+    .mg-cart__item-qty-select {
+      padding: var(--mg-spacing-xs) var(--mg-spacing-sm);
+      border: 1px solid var(--mg-border-color);
+      border-radius: var(--mg-border-radius);
+      font-size: var(--mg-font-size-sm);
+      cursor: pointer;
+    }
+    
+    .mg-cart__item-price,
+    .mg-cart__item-subtotal {
+      font-weight: 600;
+      color: var(--mg-dark);
+    }
+    
+    .mg-cart__item-subtotal {
+      color: var(--mg-primary);
+      font-size: var(--mg-font-size-lg);
+    }
+    
+    .mg-cart__item-remove {
+      color: var(--mg-text-light);
+      font-size: var(--mg-font-size-lg);
+      padding: var(--mg-spacing-xs);
+      transition: var(--mg-transition);
+    }
+    
+    .mg-cart__item-remove:hover {
+      color: #dc3545;
+    }
+    
+    .mg-cart__empty {
+      text-align: center;
+      padding: var(--mg-spacing-2xl);
+      background-color: var(--mg-white);
+      border-radius: var(--mg-border-radius-lg);
+      box-shadow: var(--mg-shadow-sm);
+    }
+    
+    .mg-cart__empty-icon {
+      font-size: 4rem;
+      color: var(--mg-gray-lighter);
+      margin-bottom: var(--mg-spacing-md);
+    }
+    
+    .mg-cart__empty-text {
+      font-size: var(--mg-font-size-lg);
+      color: var(--mg-text-secondary);
+      margin-bottom: var(--mg-spacing-lg);
+    }
+    
+    .mg-cart__summary {
+      background-color: var(--mg-white);
+      border-radius: var(--mg-border-radius-lg);
+      box-shadow: var(--mg-shadow-sm);
+      padding: var(--mg-spacing-xl);
+    }
+    
+    .mg-cart__summary-title {
+      font-size: var(--mg-font-size-xl);
+      font-weight: 700;
+      color: var(--mg-dark);
+      margin-bottom: var(--mg-spacing-lg);
+    }
+    
+    .mg-cart__summary-row {
+      display: flex;
+      justify-content: space-between;
+      padding: var(--mg-spacing-sm) 0;
+      border-bottom: 1px solid var(--mg-border-color);
+    }
+    
+    .mg-cart__summary-row:last-child {
+      border-bottom: none;
+      padding-top: var(--mg-spacing-md);
+    }
+    
+    .mg-cart__summary-label {
+      color: var(--mg-text-secondary);
+    }
+    
+    .mg-cart__summary-value {
+      font-weight: 600;
+      color: var(--mg-dark);
+    }
+    
+    .mg-cart__summary-total {
+      font-size: var(--mg-font-size-xl);
+      color: var(--mg-primary);
+    }
+    
+    .mg-cart__summary-actions {
+      display: flex;
+      flex-direction: column;
+      gap: var(--mg-spacing-sm);
+      margin-top: var(--mg-spacing-lg);
+    }
+    
+    .mg-cart__btn {
+      display: block;
+      width: 100%;
+      padding: var(--mg-spacing-md);
+      text-align: center;
+      font-size: var(--mg-font-size-base);
+      font-weight: 600;
+      text-transform: uppercase;
+      border-radius: var(--mg-border-radius);
+      text-decoration: none;
+      transition: var(--mg-transition);
+      cursor: pointer;
+      border: none;
+    }
+    
+    .mg-cart__btn--primary {
+      background-color: var(--mg-primary);
+      color: var(--mg-white);
+    }
+    
+    .mg-cart__btn--primary:hover {
+      background-color: var(--mg-primary-dark);
+      color: var(--mg-white);
+    }
+    
+    .mg-cart__btn--secondary {
+      background-color: transparent;
+      color: var(--mg-dark);
+      border: 1px solid var(--mg-border-color);
+    }
+    
+    .mg-cart__btn--secondary:hover {
+      background-color: var(--mg-gray-light);
+    }
+    
+    @media (max-width: 768px) {
+      .mg-cart__table th:nth-child(3),
+      .mg-cart__table th:nth-child(4),
+      .mg-cart__table td:nth-child(3),
+      .mg-cart__table td:nth-child(4) {
+        display: none;
+      }
+      
+      .mg-cart__summary {
+        margin-top: var(--mg-spacing-lg);
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Bar -->
+  <mg-topbar></mg-topbar>
+  
+  <!-- Header -->
+  <mg-header></mg-header>
+  
+  <!-- Cart Content -->
+  <section class="mg-cart">
+    <div class="container">
+      <!-- Breadcrumb / Steps -->
+      <div class="mg-cart__steps">
+        <div class="mg-cart__step mg-cart__step--active">
+          <span class="mg-cart__step-icon">1</span>
+          <span>Carro</span>
+        </div>
+        <div class="mg-cart__step">
+          <span class="mg-cart__step-icon">2</span>
+          <span>Revisión del pedido</span>
+        </div>
+        <div class="mg-cart__step">
+          <span class="mg-cart__step-icon">3</span>
+          <span>Éxito</span>
+        </div>
+      </div>
+      
+      <h1 class="mg-cart__title">Carro de compras</h1>
+      
+      <!-- Cart Items Container -->
+      <div id="cartItemsContainer">
+        <!-- Dynamic content - empty state by default -->
+        <div class="mg-cart__empty">
+          <i class="fas fa-shopping-cart mg-cart__empty-icon"></i>
+          <p class="mg-cart__empty-text">El carro de compras está vacío.</p>
+          <a href="/views/productos.html" class="mg-cart__btn mg-cart__btn--primary">
+            Volver y Seguir Comprando
+          </a>
+        </div>
+      </div>
+      
+      <!-- Cart Summary -->
+      <div id="cartSummary" style="display: none;">
+        <div class="mg-cart__summary">
+          <h2 class="mg-cart__summary-title">Revisión del pedido</h2>
+          <div class="mg-cart__summary-row">
+            <span class="mg-cart__summary-label">Subtotal</span>
+            <span class="mg-cart__summary-value" id="cartSubtotal">$0</span>
+          </div>
+          <div class="mg-cart__summary-row">
+            <span class="mg-cart__summary-label">Envío</span>
+            <span class="mg-cart__summary-value">A calcular</span>
+          </div>
+          <div class="mg-cart__summary-row mg-cart__summary-row--total">
+            <span class="mg-cart__summary-label"><strong>Total</strong></span>
+            <span class="mg-cart__summary-value mg-cart__summary-total" id="cartTotal">$0</span>
+          </div>
+          <div class="mg-cart__summary-actions">
+            <button class="mg-cart__btn mg-cart__btn--primary" id="checkoutBtn">
+              Proceder al Pago
+            </button>
+            <a href="/views/productos.html" class="mg-cart__btn mg-cart__btn--secondary">
+              ← Continúa Comprando
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Footer -->
+  <mg-footer></mg-footer>
+  
+  <!-- WhatsApp Button -->
+  <mg-whatsapp-btn></mg-whatsapp-btn>
+  
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+  <script src="/components/mg-topbar.js"></script>
+  <script src="/components/mg-header.js"></script>
+  <script src="/components/mg-footer.js"></script>
+  <script src="/components/mg-whatsapp-btn.js"></script>
+  <script src="/js/app.js"></script>
+  
+  <script>
+    // Cart-specific updateUI override
+    CartManager.updateUI = function() {
+      const cart = this.getCart();
+      const container = document.getElementById('cartItemsContainer');
+      const summary = document.getElementById('cartSummary');
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="mg-cart__empty">
+            <i class="fas fa-shopping-cart mg-cart__empty-icon"></i>
+            <p class="mg-cart__empty-text">El carro de compras está vacío.</p>
+            <a href="/views/productos.html" class="mg-cart__btn mg-cart__btn--primary">
+              Volver y Seguir Comprando
+            </a>
+          </div>
+        `;
+        summary.style.display = 'none';
+        return;
+      }
+
+      let tableHTML = `
+        <div class="mg-cart__table-wrapper">
+          <table class="mg-cart__table">
+            <thead>
+              <tr>
+                <th>Producto</th>
+                <th></th>
+                <th>Cantidad</th>
+                <th>Precio Unitario</th>
+                <th>Subtotal</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+      `;
+
+      cart.forEach(item => {
+        const priceNum = parseInt(item.price.replace(/[^0-9]/g, '')) || 0;
+        const subtotal = priceNum * item.quantity;
+
+        tableHTML += `
+          <tr class="mg-cart__item" data-product-id="${item.id}">
+            <td class="mg-cart__item-product">
+              <a href="${item.url}" class="mg-cart__item-link">
+                <img src="${item.image}" alt="${item.name}" class="mg-cart__item-image">
+                <h3 class="mg-cart__item-name">${item.name}</h3>
+              </a>
+            </td>
+            <td></td>
+            <td class="mg-cart__item-quantity">
+              <select class="mg-cart__item-qty-select" data-product-id="${item.id}">
+                ${generateOptions(item.quantity)}
+              </select>
+            </td>
+            <td class="mg-cart__item-price">
+              <span class="mg-cart__item-price-value">${item.price}</span>
+            </td>
+            <td class="mg-cart__item-subtotal">
+              <span class="mg-cart__item-subtotal-value">$${subtotal.toLocaleString('es-CL')}</span>
+            </td>
+            <td class="mg-cart__item-actions">
+              <button class="mg-cart__item-remove" data-product-id="${item.id}" aria-label="Quitar producto">
+                <i class="fas fa-trash-alt"></i>
+              </button>
+            </td>
+          </tr>
+        `;
+      });
+
+      tableHTML += `
+            </tbody>
+          </table>
+        </div>
+      `;
+
+      container.innerHTML = tableHTML;
+      summary.style.display = 'block';
+
+      // Update totals
+      const total = this.getTotal();
+      document.getElementById('cartSubtotal').textContent = '$' + total.toLocaleString('es-CL');
+      document.getElementById('cartTotal').textContent = '$' + total.toLocaleString('es-CL');
+
+      // Bind events
+      bindCartEvents();
+    };
+
+    function generateOptions(currentQty) {
+      let options = '';
+      for (let i = 1; i <= 10; i++) {
+        options += `<option value="${i}" ${i === currentQty ? 'selected' : ''}>${i}</option>`;
+      }
+      return options;
+    }
+
+    function bindCartEvents() {
+      // Quantity change
+      document.querySelectorAll('.mg-cart__item-qty-select').forEach(select => {
+        select.addEventListener('change', (e) => {
+          const productId = e.target.dataset.productId;
+          const quantity = parseInt(e.target.value);
+          CartManager.updateQuantity(productId, quantity);
+        });
+      });
+
+      // Remove item
+      document.querySelectorAll('.mg-cart__item-remove').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const productId = e.currentTarget.dataset.productId;
+          CartManager.removeItem(productId);
+        });
+      });
+    }
+
+    // Initialize cart on page load
+    document.addEventListener('DOMContentLoaded', () => {
+      CartManager.updateUI();
+      CartManager.updateCartCount();
+
+      // Checkout button
+      document.getElementById('checkoutBtn')?.addEventListener('click', () => {
+        alert('El proceso de pago requeriría integración con un backend real.');
+      });
+    });
+  </script>
+</body>
+</html>

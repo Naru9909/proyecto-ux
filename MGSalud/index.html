@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="mgsalud - Atención médica en Temuco, Victoria y Curacautín. Servicios de salud a domicilio.">
+  <title>mgsalud</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@100;200;300;400;500;600;700;800&family=Roboto:wght@100;200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css">
+  
+  <!-- Owl Carousel CSS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css">
+  
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Web Components Scripts -->
+  <script src="components/mg-topbar.js"></script>
+  <script src="components/mg-header.js"></script>
+  <script src="components/mg-banner.js"></script>
+  <script src="components/mg-infobox.js"></script>
+  <script src="components/mg-service-card.js"></script>
+  <script src="components/mg-product-card.js"></script>
+  <script src="components/mg-footer.js"></script>
+  <script src="components/mg-whatsapp-btn.js"></script>
+  
+  <!-- Top Bar -->
+  <mg-topbar></mg-topbar>
+  
+  <!-- Header -->
+  <mg-header></mg-header>
+  
+  <!-- Banner Carousel -->
+  <mg-banner></mg-banner>
+  
+  <!-- Info Boxes -->
+  <mg-infobox></mg-infobox>
+  
+  <!-- Service Cards -->
+  <section class="mg-services">
+    <div class="container">
+      <div class="mg-services__grid">
+        <mg-service-card
+          image="utils/images/atencion-victoria.jpg"
+          title="Atención médica en Victoria"
+          link="https://wa.link/aguiob">
+        </mg-service-card>
+        <mg-service-card
+          image="utils/images/servicios-2.png"
+          title="exámenes cardiológicos"
+          link="https://wa.link/2s5f5p">
+        </mg-service-card>
+        <mg-service-card
+          image="utils/images/servicios-3.png"
+          title="cuidado de pacientes a domicilio"
+          link="https://wa.link/2s5f5p">
+        </mg-service-card>
+        <mg-service-card
+          image="utils/images/servicios-4.png"
+          title="telemedicina con Saludtech"
+          link="https://wa.link/2s5f5p">
+        </mg-service-card>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Products Section -->
+  <section class="mg-products">
+    <div class="container">
+      <h2 class="mg-section-title">PRODUCTOS</h2>
+      <div class="mg-products__grid">
+        <mg-product-card
+          image="utils/images/producto-thumb1.jpg"
+          name="Inmovilizador de dedo pulgar 12-14 años"
+          brand="BLUNDING"
+          price="$4.990"
+          url="/inmovilizador-de-dedo-pulgar-blunding-kids-12-14-anos">
+        </mg-product-card>
+        <mg-product-card
+          image="utils/images/producto-thumb2.jpg"
+          name="Inmovilizador de dedo pulgar 8-10 años"
+          brand="BLUNDING"
+          price="$4.990"
+          url="/inmovilizador-de-dedo-pulgar-blunding-kids-8-10-anos">
+        </mg-product-card>
+        <mg-product-card
+          image="utils/images/producto-thumb3.jpg"
+          name="Muñequera inmovilizadora 4-6 años"
+          brand="BLUNDING"
+          price="$7.990"
+          url="/munequera-inmovilizadora-blunding-kids-4-6-anos">
+        </mg-product-card>
+        <mg-product-card
+          image="utils/images/producto-thumb4.jpg"
+          name="Inmovilizador de codo 4-6 años"
+          brand="BLUNDING"
+          price="$4.990"
+          url="/inmovilizador-de-codo-blunding-kids-4-6-anos">
+        </mg-product-card>
+        <mg-product-card
+          image="utils/images/producto-thumb5.jpg"
+          name="Inmovilizador de clavícula 4-6 años"
+          brand="BLUNDING"
+          price="$9.990"
+          url="/inmovilizador-de-clavicula-blunding-kids-4-6-anos">
+        </mg-product-card>
+        <mg-product-card
+          image="utils/images/producto-thumb6.jpg"
+          name="Inmovilizador de hombro 4-6 años"
+          brand="BLUNDING"
+          price="$9.990"
+          url="/inmovilizador-de-hombro-blunding-kids-4-6-anos">
+        </mg-product-card>
+        <mg-product-card
+          image="utils/images/producto-thumb7.jpg"
+          name="Collar cervical Filadelfia"
+          brand="BLUNDING"
+          price="$19.990"
+          url="/collar-cervical-filadelfia">
+        </mg-product-card>
+        <mg-product-card
+          image="utils/images/producto-thumb8.jpg"
+          name="Collar cervical blando"
+          brand="BLUNDING"
+          price="$5.990"
+          url="/collar-cervical-blando">
+        </mg-product-card>
+      </div>
+      <div class="mg-products__footer">
+        <a href="/views/productos.html" class="mg-btn mg-btn--primary">Ver Todo</a>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Instagram Feed -->
+  <section class="mg-instagram">
+    <div class="container">
+      <h2 class="mg-section-title">Instagram</h2>
+      <div class="mg-instagram__grid">
+        <a href="https://www.instagram.com/mgsalud.cl" target="_blank" class="mg-instagram__link">
+          <i class="fab fa-instagram"></i>
+          <span>Síguenos</span>
+        </a>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Footer -->
+  <mg-footer></mg-footer>
+  
+  <!-- WhatsApp Button -->
+  <mg-whatsapp-btn></mg-whatsapp-btn>
+  
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
